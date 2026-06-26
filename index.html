@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Amiga</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+    min-height:100vh;
+    overflow-y:auto;
+    padding:40px 20px;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:piscar 4s infinite;
+}
+
+@keyframes piscar{
+    50%{
+        opacity:0.3;
+    }
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:15px;
+    padding:35px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:normal;
+}
+
+p{
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+button{
+    display:block;
+    margin:25px auto 0;
+    background:white;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.mensagem{
+    display:none;
+    margin-top:25px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+    <h1>✦ Para Minha Amiga ✦</h1>
+
+    <p>
+        Eu só queria deixar registrado o quanto gosto da sua amizade.
+        Mesmo nos conhecendo pela internet, você se tornou uma pessoa
+        importante para mim.
+    </p>
+
+    <p>
+        Gosto das nossas conversas, das risadas e da forma como você
+        sempre consegue tornar os dias um pouco mais interessantes.
+    </p>
+
+    <p>
+        Sei que você gosta de estrelas, então imagine que cada uma delas
+        representa um momento legal que já compartilhamos.
+        Pode parecer simples, mas são essas pequenas coisas que tornam
+        uma amizade especial.
+    </p>
+
+    <button onclick="abrirMensagem()">
+        Abrir Mensagem
+    </button>
+
+    <div class="mensagem" id="mensagem">
+        🖤 Obrigado por ser minha amiga. Espero que nossa amizade continue brilhando por muito tempo. ✦
+    </div>
+</div>
+
+<script>
+function abrirMensagem(){
+    document.getElementById("mensagem").style.display="block";
+}
+
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    document.getElementById("stars").appendChild(star);
+}
+</script>
+
+</body>
+</html>
